@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import styles from '../App.module.css';
-import logo from '../assets/transparentLogo.png';
+
+const logo = '/transparentLogo.png';
 
 const Navigation = () => {
   const location = useLocation();
@@ -83,6 +84,13 @@ const Navigation = () => {
             >
               Mission
             </a>
+            <a
+              href="#consulting"
+              onClick={(e) => handleAnchorClick(e, 'consulting')}
+              className={styles.navLink}
+            >
+              Consulting
+            </a>
             <a 
               href="#training"
               onClick={(e) => handleAnchorClick(e, 'training')}
@@ -96,13 +104,6 @@ const Navigation = () => {
               className={styles.navLink}
             >
               Why Us
-            </a>
-            <a
-              href="#consulting"
-              onClick={(e) => handleAnchorClick(e, 'consulting')}
-              className={styles.navLink}
-            >
-              Consulting
             </a>
             <a 
               href="#contact"

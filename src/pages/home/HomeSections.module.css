@@ -12,35 +12,35 @@
   --color-text: #ffffff;
   --color-text-secondary: rgba(255, 255, 255, 0.9);
   --color-text-muted: rgba(255, 255, 255, 0.72);
-  --color-accent: #ffffff;
+  --color-accent: #d4a574;
   --color-text-on-accent: var(--color-brand);
   --color-card: rgba(255, 255, 255, 0.12);
   --color-card-translucent: rgba(255, 255, 255, 0.12);
   --color-border: rgba(255, 255, 255, 0.3);
-  --color-border-accent: rgba(255, 255, 255, 0.4);
+  --color-border-accent: rgba(212, 165, 116, 0.55);
 }
 
 .onWhite {
-  background: #ffffff;
-  --color-text: #06254f;
-  --color-text-secondary: #1f3a63;
-  --color-text-muted: #4a5f82;
-  --color-accent: var(--color-brand);
-  --color-text-on-accent: #ffffff;
-  --color-border: rgba(0, 71, 171, 0.16);
-  --color-border-accent: rgba(0, 71, 171, 0.25);
+  background: #f5f5f4;
+  --color-text: #0f3d3e;
+  --color-text-secondary: #44403c;
+  --color-text-muted: #78716c;
+  --color-accent: #d4a574;
+  --color-text-on-accent: #0f3d3e;
+  --color-border: rgba(15, 61, 62, 0.16);
+  --color-border-accent: rgba(212, 165, 116, 0.45);
 }
 
 /* Cards that sit on top of a blue section become their own white surface */
 .onBlue .serviceCard,
 .onBlue .contactForm,
 .onBlue .whyItem {
-  --color-text: #06254f;
-  --color-text-secondary: #1f3a63;
-  --color-text-muted: #4a5f82;
-  --color-accent: var(--color-brand);
-  --color-text-on-accent: #ffffff;
-  --color-border: rgba(0, 71, 171, 0.16);
+  --color-text: #0f3d3e;
+  --color-text-secondary: #44403c;
+  --color-text-muted: #78716c;
+  --color-accent: #d4a574;
+  --color-text-on-accent: #0f3d3e;
+  --color-border: rgba(15, 61, 62, 0.16);
   --color-card-gradient: #ffffff;
   --color-card-translucent: #ffffff;
 }
@@ -92,6 +92,7 @@
 .gradientButton:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 30px rgba(var(--color-accent-rgb), 0.2);
+  color: var(--color-text-on-accent);
 }
 
 .heroSection {
@@ -239,6 +240,12 @@
   gap: 1.75rem;
 }
 
+.trainingCta {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.75rem;
+}
+
 .modalCardsGrid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
@@ -344,7 +351,8 @@
   padding: 0;
   margin: 0.9rem 0 0;
   display: grid;
-  gap: 0.85rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 2rem;
 }
 
 .consultingListItem {
@@ -368,8 +376,8 @@
   justify-content: space-between;
   align-items: center;
   gap: 1.5rem;
-  margin-top: 2.5rem;
-  padding-top: 1.5rem;
+  margin-top: 1.35rem;
+  padding-top: 1rem;
   border-top: 1px solid var(--color-border-accent);
 }
 
@@ -395,6 +403,7 @@
 .consultingButton:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(var(--color-accent-rgb), 0.22);
+  color: var(--color-text-on-accent);
 }
 
 .consultingButton:focus-visible {
@@ -464,10 +473,16 @@
   background: var(--color-accent);
   color: var(--color-text-on-accent);
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 700;
   border: 1px solid var(--color-accent);
   cursor: pointer;
   transition: all 0.3s ease;
+}
+
+.secondaryButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(var(--color-accent-rgb), 0.22);
+  color: var(--color-text-on-accent);
 }
 
 .primaryButton {
@@ -698,7 +713,7 @@
 }
 
 .textActionButton:hover {
-  color: var(--color-text-muted);
+  color: var(--color-text);
 }
 
 .wideAction {
@@ -809,8 +824,12 @@
   background: var(--color-accent);
   color: var(--color-text-on-accent);
   cursor: pointer;
-  font-weight: 500;
+  font-weight: 700;
   align-self: flex-start;
+}
+
+.smallAction:hover {
+  color: var(--color-text-on-accent);
 }
 
 .ctaRowCenter {
@@ -902,6 +921,10 @@
   }
 
   .consultingInner {
+    grid-template-columns: 1fr;
+  }
+
+  .consultingList {
     grid-template-columns: 1fr;
   }
 

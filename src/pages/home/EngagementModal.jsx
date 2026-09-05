@@ -3,7 +3,7 @@ import ui from './HomeSections.module.css';
 const STEPS = [
   {
     step: '01',
-    title: 'Discovery Call',
+    title: 'Scoping Call',
     desc: 'Clarify goals, audience, current capability, and business context.'
   },
   {
@@ -48,7 +48,7 @@ function EngagementModal({ isOpen, onClose, onExplorePricing, onScheduleDiscover
 
         <div className={ui.modalActions}>
           <button onClick={onScheduleDiscovery} className={`${ui.gradientButton} ${ui.wideAction}`}>
-            Schedule Discovery Call →
+            Schedule Scoping Call →
           </button>
           <button onClick={onExplorePricing} className={ui.textActionButton}>
             Explore Packages & Pricing

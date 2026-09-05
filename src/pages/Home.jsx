@@ -18,7 +18,7 @@ const GOOGLE_FORM_ENDPOINT = 'https://docs.google.com/forms/d/e/1FAIpQLScCMAq3tR
 function Home() {
   useSEO({
     title: null,
-    description: 'Tinted Technologies provides Azure PaaS architecture consulting, implementation support, cloud cost and governance guidance, Microsoft Foundry AI solutions, technical training, workshops, and mentorship for organizations and professionals.',
+    description: 'Tinted Technologies provides Azure PaaS architecture consulting, implementation support, cloud cost and governance guidance, Microsoft Foundry AI solutions, and practical technical training and workshops for organizations.',
     path: '/'
   });
   const [engagementOpen, setEngagementOpen] = useState(false);
@@ -96,15 +96,15 @@ function Home() {
     }
   };
 
-  const handleHeroRequestTraining = (e) => {
-    e.preventDefault();
-    prefillMessage('I\'m interested in training.\n\nCurrent technical level:\nTarget outcome:\nBiggest challenge right now:\nTimeline (if any):\n');
+  const handleBookScopingCall = (e) => {
+    e?.preventDefault();
+    prefillMessage('I\'d like to book a free consulting scoping call.\n\n- Organization:\n\n- Services needed (PaaS architecture, implementation, cost and governance, or AI via Microsoft Foundry):\n\n- Tell us about your environment, goals, and timeline:\n');
     scrollToSection('contact');
   };
 
-  const handleBookScopingCall = () => {
-    prefillMessage('I\'d like to book a free consulting scoping call.\n\n- Organization:\n\n- Services needed (PaaS architecture, implementation, cost and governance, or AI via Microsoft Foundry):\n\n- Tell us about your environment, goals, and timeline:\n');
-    scrollToSection('contact');
+  const handleViewTraining = (e) => {
+    e.preventDefault();
+    scrollToSection('training');
   };
 
   const handleScheduleDiscovery = () => {
@@ -121,13 +121,17 @@ function Home() {
     <div className={styles.appContainer}>
       <Navigation />
       <HomeHeroSection
-        onRequestTraining={handleHeroRequestTraining}
         onBookScopingCall={handleBookScopingCall}
+        onViewTraining={handleViewTraining}
       />
       <HomeMissionSection />
-      <HomeTrainingSection />
-      <HomeWhySection onOpenEngagement={() => setEngagementOpen(true)} onOpenPricing={() => setPricingOpen(true)} />
       <HomeConsultingSection onBookScopingCall={handleBookScopingCall} />
+      <HomeTrainingSection onOpenPricing={() => setPricingOpen(true)} />
+      <HomeWhySection
+        onBookScopingCall={handleBookScopingCall}
+        onOpenEngagement={() => setEngagementOpen(true)}
+        onOpenPricing={() => setPricingOpen(true)}
+      />
       <HomeContactSection
         formData={formData}
         isSubmitting={isSubmitting}

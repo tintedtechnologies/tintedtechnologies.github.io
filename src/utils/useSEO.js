@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 
 const SITE_NAME = 'Tinted Technologies';
 const DEFAULT_TITLE = 'Tinted Technologies | Azure PaaS, AI Consulting & Technical Training';
-const DEFAULT_DESCRIPTION = 'Tinted Technologies provides Azure PaaS architecture consulting, implementation support, cloud cost and governance guidance, Microsoft Foundry AI solutions, technical training, workshops, and mentorship for organizations and professionals.';
+const DEFAULT_DESCRIPTION = 'Tinted Technologies provides Azure PaaS architecture consulting, implementation support, cloud cost and governance guidance, Microsoft Foundry AI solutions, and practical technical training and workshops for organizations.';
 const DEFAULT_IMAGE = 'https://tintedtechnologies.com/logo.png';
 const BASE_URL = 'https://tintedtechnologies.com';
 

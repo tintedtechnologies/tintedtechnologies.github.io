@@ -10,7 +10,7 @@ function HomeContactSection({ formData, isSubmitting, submitStatus, onChange, on
             Let&apos;s <span className={ui.accent}>Build</span> Your <span className={ui.accent}>Capability</span>
           </h2>
           <p className={ui.contactIntro}>
-            Tell us about your training goals or consulting needs.
+            Tell us about your consulting needs or organization&apos;s training goals.
           </p>
         </div>
 

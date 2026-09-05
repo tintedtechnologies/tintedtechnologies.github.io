@@ -1,8 +1,8 @@
 import ui from './HomeSections.module.css';
 
-function HomeWhySection({ onOpenEngagement, onOpenPricing }) {
+function HomeWhySection({ onBookScopingCall, onOpenEngagement, onOpenPricing }) {
   return (
-    <section id="why-us" className={`${ui.sectionBase} ${ui.whySection} ${ui.onWhite}`}>
+    <section id="why-us" className={`${ui.sectionBase} ${ui.whySection} ${ui.onBlue}`}>
       <div className={ui.whyInner}>
         <h2 className={`${ui.sectionTitle} ${ui.whyTitle}`}>
           Why <span className={ui.accent}>Tinted Technologies</span>
@@ -30,8 +30,14 @@ function HomeWhySection({ onOpenEngagement, onOpenPricing }) {
         </div>
         <div className={ui.whyCtas}>
           <button
-            onClick={onOpenEngagement}
+            onClick={onBookScopingCall}
             className={`${ui.gradientButton} ${ui.primaryButton}`}
+          >
+            Book a consulting call
+          </button>
+          <button
+            onClick={onOpenEngagement}
+            className={ui.secondaryButton}
           >
             How Engagement Works
           </button>

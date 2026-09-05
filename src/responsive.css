@@ -24,10 +24,4 @@
     padding-right: 0.75rem !important;
   }
 
-  /* Override inline grid styles for service cards */
-  section#training > div > div:last-child {
-    display: grid !important;
-    grid-template-columns: 1fr !important;
-    gap: 1.5rem !important;
-  }
 }

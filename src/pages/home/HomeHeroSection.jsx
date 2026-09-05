@@ -1,10 +1,10 @@
 import ui from './HomeSections.module.css';
 
-function HomeHeroSection({ onRequestTraining, onBookScopingCall }) {
+function HomeHeroSection({ onBookScopingCall, onViewTraining }) {
   return (
     <section id="hero" className={`${ui.heroSection} ${ui.onBlue}`}>
       <div className={ui.heroInner}>
-        <p className={ui.heroBadge}>Training and Consulting for Modern Teams.</p>
+        <p className={ui.heroBadge}>Consulting and Training for Modern Teams.</p>
         <h1 className={`${ui.heroTitle} ${ui.sectionTitle}`}>
           Tinted <span className={ui.accent}>Technologies</span>
         </h1>
@@ -14,13 +14,13 @@ function HomeHeroSection({ onRequestTraining, onBookScopingCall }) {
         <div className={ui.heroActions}>
           <a
             href="#contact"
-            onClick={onRequestTraining}
+            onClick={onBookScopingCall}
             className={`${ui.gradientButton} ${ui.heroCta}`}
           >
-            Request Training →
+            Book a consulting call →
           </a>
-          <a href="#contact" onClick={onBookScopingCall} className={ui.heroSecondaryCta}>
-            Or book a consulting call
+          <a href="#training" onClick={onViewTraining} className={ui.heroSecondaryCta}>
+            Or view training options
           </a>
         </div>
       </div>
