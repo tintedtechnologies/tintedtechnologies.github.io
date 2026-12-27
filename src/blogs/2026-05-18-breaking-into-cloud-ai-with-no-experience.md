@@ -1,6 +1,6 @@
 ---
 title: "Breaking Into Cloud and AI With No Experience"
-description: "You don't need a computer science degree to start a career in cloud and AI. Here is a realistic path forward."
+description: "A practical guide to building the skills and experience needed for a career in cloud and AI."
 author: "Jay"
 date: "May 18 2026"
 tags: ["Career","Cloud","AI","Learning","Beginners"]

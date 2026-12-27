@@ -64,12 +64,7 @@ function Blog() {
         <div className={styles.mainContent}>
           <div className={styles.blogSection}>
             <div className={styles.blogHeader}>
-              <h2 style={{
-                fontSize: 'var(--font-heading)',
-                fontWeight: '800',
-                color: 'var(--color-text)',
-                letterSpacing: '-0.02em'
-              }}>Loading Posts...</h2>
+              <h1 className={styles.blogPageTitle}>Loading Posts...</h1>
             </div>
           </div>
         </div>
@@ -83,19 +78,8 @@ function Blog() {
 
       {/* Blog Content */}
       <div className={styles.blogSection}>
-        <div style={{
-          textAlign: 'center',
-          marginBottom: '40px'
-        }}>
-          <h1 style={{ 
-            fontSize: 'var(--font-title)', 
-            fontWeight: '800', 
-            margin: 0,
-            color: 'var(--color-text)',
-            letterSpacing: '-0.02em'
-          }}>
-            Latest <span style={{ color: 'var(--color-accent)' }}>Posts</span>
-          </h1>
+        <div className={styles.blogHeader}>
+          <h1 className={styles.blogPageTitle}>Latest Posts</h1>
         </div>
         <div className={styles.blogGrid}>
           {posts.map((post) => (

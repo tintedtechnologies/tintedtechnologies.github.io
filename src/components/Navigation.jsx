@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import BookingButton from './BookingButton';
 import styles from '../App.module.css';
 
 const logo = '/transparentLogo.png';
@@ -11,7 +12,7 @@ const Navigation = () => {
   // Close menu on route change
   useEffect(() => {
     setMenuOpen(false);
-  }, [location.pathname]);
+  }, [location.pathname, location.hash]);
 
   // Prevent body scroll when menu is open
   useEffect(() => {
@@ -22,7 +23,7 @@ const Navigation = () => {
     }
     return () => { document.body.style.overflow = ''; };
   }, [menuOpen]);
-  
+
   const handleAnchorClick = (e, targetId) => {
     e.preventDefault();
     setMenuOpen(false);
@@ -31,7 +32,7 @@ const Navigation = () => {
       const navbarHeight = 80;
       const elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
       const offsetPosition = elementPosition - navbarHeight;
-      
+
       window.scrollTo({
         top: offsetPosition,
         behavior: 'smooth'
@@ -40,98 +41,69 @@ const Navigation = () => {
   };
 
   const closeMenu = () => setMenuOpen(false);
+  const homeAnchorItems = [
+    { label: 'Workshops', id: 'workshops' },
+    { label: 'How It Works', id: 'how-it-works' },
+    { label: 'Why Us', id: 'why-us' },
+  ];
 
   return (
     <nav className={styles.navbar}>
-      <Link
-        to="/"
-        className={styles.navBrandTitle}
-        onClick={() => {
-          setMenuOpen(false);
-          if (location.pathname === '/') {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }
-        }}
-      >
-        <img src={logo} alt="" className={styles.navLogo} aria-hidden="true" />
-        <span>Tinted <span style={{ color: 'var(--color-accent)', transition: 'none' }}>Technologies</span></span>
-      </Link>
+      <div className={`${styles.navInner} siteContainer`}>
+        <Link
+          to="/"
+          className={styles.navBrandTitle}
+          onClick={() => {
+            setMenuOpen(false);
+            if (location.pathname === '/') {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          }}
+        >
+          <img src={logo} alt="" className={styles.navLogo} aria-hidden="true" />
+          <span>Tinted <span className={styles.navBrandAccent}>Technologies</span></span>
+        </Link>
 
-      {/* Hamburger button - visible on mobile only */}
-      <button
-        className={styles.hamburger}
-        onClick={() => setMenuOpen(!menuOpen)}
-        aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-        aria-expanded={menuOpen}
-      >
-        <span className={`${styles.hamburgerLine} ${menuOpen ? styles.hamburgerLineTop : ''}`}></span>
-        <span className={`${styles.hamburgerLine} ${menuOpen ? styles.hamburgerLineMiddle : ''}`}></span>
-        <span className={`${styles.hamburgerLine} ${menuOpen ? styles.hamburgerLineBottom : ''}`}></span>
-      </button>
-
-      {/* Overlay backdrop */}
-      {menuOpen && (
-        <div className={styles.navOverlay} onClick={closeMenu}></div>
-      )}
-
-      <div className={`${styles.navLinks} ${menuOpen ? styles.navLinksOpen : ''}`}>
-        {location.pathname === '/' ? (
-          <>
-            <a 
-              href="#mission"
-              onClick={(e) => handleAnchorClick(e, 'mission')}
+        <div className={`${styles.navLinks} ${menuOpen ? styles.navLinksOpen : ''}`}>
+          {homeAnchorItems.map((item) => (
+            <Link
+              key={item.id}
+              to={`/#${item.id}`}
               className={styles.navLink}
+              onClick={location.pathname === '/' ? (event) => handleAnchorClick(event, item.id) : closeMenu}
             >
-              Mission
-            </a>
-            <a
-              href="#consulting"
-              onClick={(e) => handleAnchorClick(e, 'consulting')}
-              className={styles.navLink}
-            >
-              Consulting
-            </a>
-            <a 
-              href="#training"
-              onClick={(e) => handleAnchorClick(e, 'training')}
-              className={styles.navLink}
-            >
-              Training
-            </a>
-            <a 
-              href="#why-us"
-              onClick={(e) => handleAnchorClick(e, 'why-us')}
-              className={styles.navLink}
-            >
-              Why Us
-            </a>
-            <a 
-              href="#contact"
-              onClick={(e) => handleAnchorClick(e, 'contact')}
-              className={styles.navLink}
-            >
-              Contact
-            </a>
-          </>
-        ) : (
-          <Link 
-            to="/"
-            className={styles.navLink}
+              {item.label}
+            </Link>
+          ))}
+          <Link
+            to="/about"
+            className={`${styles.navLink} ${location.pathname === '/about' ? styles.navLinkActive : ''}`}
             onClick={closeMenu}
           >
-            Home
+            About
           </Link>
-        )}
-        {
-        <Link 
-          to="/blog" 
-          className={`${styles.navLink} ${location.pathname === '/blog' || location.pathname.startsWith('/blog/') ? styles.navLinkActive : ''}`}
-          onClick={closeMenu}
+          <Link
+            to="/blog"
+            className={`${styles.navLink} ${location.pathname === '/blog' || location.pathname.startsWith('/blog/') ? styles.navLinkActive : ''}`}
+            onClick={closeMenu}
+          >
+            Blog
+          </Link>
+          <BookingButton className={styles.navProposalButton} fallbackTo="/#contact" />
+        </div>
+
+        <button
+          className={styles.hamburger}
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={menuOpen}
         >
-          Blog
-        </Link>
-         }
+          <span className={`${styles.hamburgerLine} ${menuOpen ? styles.hamburgerLineTop : ''}`}></span>
+          <span className={`${styles.hamburgerLine} ${menuOpen ? styles.hamburgerLineMiddle : ''}`}></span>
+          <span className={`${styles.hamburgerLine} ${menuOpen ? styles.hamburgerLineBottom : ''}`}></span>
+        </button>
       </div>
+      {menuOpen && <div className={styles.navOverlay} onClick={closeMenu}></div>}
     </nav>
   );
 };

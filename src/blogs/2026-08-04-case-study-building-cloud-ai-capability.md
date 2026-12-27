@@ -1,9 +1,9 @@
 ---
-title: "Case Study: Building Internal Cloud and AI Capability From the Ground Up"
+title: "Example Engagement: Building Internal Cloud and AI Capability From the Ground Up"
 description: "A look at how a growing organization built lasting cloud and AI capability instead of relying on outside consultants indefinitely."
 author: "Jay"
 date: "August 4 2026"
-tags: ["Case Study","Cloud","AI","Training","Enterprise"]
+tags: ["Example Engagement","Cloud","AI","Training","Enterprise"]
 category: "Tech + Strategy"
 image: "/images/case-study-cloud-ai-capability.jpg"
 featured: true

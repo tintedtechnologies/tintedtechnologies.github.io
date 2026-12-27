@@ -4,30 +4,31 @@ import Footer from '../components/Footer';
 import styles from '../App.module.css';
 import { useSEO } from '../utils/useSEO';
 import HomeHeroSection from './home/HomeHeroSection';
-import HomeMissionSection from './home/HomeMissionSection';
+import HomeWhyUsSection from './home/HomeWhyUsSection';
+import HomeHowItWorksSection from './home/HomeHowItWorksSection';
 import HomeTrainingSection from './home/HomeTrainingSection';
 import HomeConsultingSection from './home/HomeConsultingSection';
-import HomeWhySection from './home/HomeWhySection';
 import HomeContactSection from './home/HomeContactSection';
-import EngagementModal from './home/EngagementModal';
-import PricingModal from './home/PricingModal';
-import { validateContactForm } from '../utils/contactValidation';
+import { validateProposalForm } from '../utils/contactValidation';
 
 const GOOGLE_FORM_ENDPOINT = 'https://docs.google.com/forms/d/e/1FAIpQLScCMAq3tRyxuu97GMmPlJv2RwvODpCGa0pZbiDyWG-MDrBMnA/formResponse';
+const EMPTY_PROPOSAL_FORM = {
+  name: '',
+  email: '',
+  company: '',
+  teamSize: '',
+  workshopOfInterest: '',
+  budgetRange: '',
+  message: '',
+};
 
 function Home() {
   useSEO({
-    title: null,
-    description: 'Tinted Technologies provides Azure PaaS architecture consulting, implementation support, cloud cost and governance guidance, Microsoft Foundry AI solutions, and practical technical training and workshops for organizations.',
+    title: 'Enterprise Azure and AI Training',
+    description: 'We help organizations build lasting Azure and AI skills. Every engagement is planned around your team\'s tools, skill level and business goals.',
     path: '/'
   });
-  const [engagementOpen, setEngagementOpen] = useState(false);
-  const [pricingOpen, setPricingOpen] = useState(false);
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: '',
-  });
+  const [formData, setFormData] = useState(EMPTY_PROPOSAL_FORM);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
 
@@ -45,17 +46,6 @@ function Home() {
     }
   };
 
-  const scrollToContact = () => {
-    setTimeout(() => {
-      scrollToSection('contact');
-    }, 100);
-  };
-
-  const prefillMessage = (message) => {
-    setFormData((prev) => ({ ...prev, message }));
-    setSubmitStatus(null);
-  };
-
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -66,16 +56,26 @@ function Home() {
     e.preventDefault();
     if (isSubmitting) return;
 
-    const validation = validateContactForm(formData);
+    const validation = validateProposalForm(formData);
     if (validation.error) {
       setSubmitStatus({ type: 'error', message: validation.error });
       return;
     }
 
+    const message = [
+      `Name: ${validation.values.name}`,
+      `Work email: ${validation.values.email}`,
+      `Company: ${validation.values.company}`,
+      `Team size: ${validation.values.teamSize}`,
+      `Workshop of interest: ${validation.values.workshopOfInterest}`,
+      `Budget range: ${validation.values.budgetRange}`,
+      `Message: ${validation.values.message}`,
+    ].join('\n');
+
     const payload = new URLSearchParams({
       'entry.1207403898': validation.values.name,
       'entry.1186975992': validation.values.email,
-      'entry.2090133804': validation.values.message,
+      'entry.2090133804': message,
     });
 
     setIsSubmitting(true);
@@ -87,7 +87,7 @@ function Home() {
         mode: 'no-cors',
         body: payload,
       });
-      setFormData({ name: '', email: '', message: '' });
+      setFormData({ ...EMPTY_PROPOSAL_FORM });
       setSubmitStatus({ type: 'success', message: 'Your request was sent. We’ll follow up by email.' });
     } catch {
       setSubmitStatus({ type: 'error', message: 'We couldn’t send your request. Please check your connection and try again.' });
@@ -96,42 +96,26 @@ function Home() {
     }
   };
 
-  const handleBookScopingCall = (e) => {
-    e?.preventDefault();
-    prefillMessage('I\'d like to book a free consulting scoping call.\n\n- Organization:\n\n- Services needed (PaaS architecture, implementation, cost and governance, or AI via Microsoft Foundry):\n\n- Tell us about your environment, goals, and timeline:\n');
+  const handleRequestScopingCall = () => {
     scrollToSection('contact');
   };
 
-  const handleViewTraining = (e) => {
+  const handleViewWorkshops = (e) => {
     e.preventDefault();
-    scrollToSection('training');
-  };
-
-  const handleScheduleDiscovery = () => {
-    setEngagementOpen(false);
-    scrollToContact();
-  };
-
-  const handleExplorePricing = () => {
-    setEngagementOpen(false);
-    setPricingOpen(true);
+    scrollToSection('workshops');
   };
 
   return (
     <div className={styles.appContainer}>
       <Navigation />
       <HomeHeroSection
-        onBookScopingCall={handleBookScopingCall}
-        onViewTraining={handleViewTraining}
+        onRequestScopingCall={handleRequestScopingCall}
+        onViewWorkshops={handleViewWorkshops}
       />
-      <HomeMissionSection />
-      <HomeConsultingSection onBookScopingCall={handleBookScopingCall} />
-      <HomeTrainingSection onOpenPricing={() => setPricingOpen(true)} />
-      <HomeWhySection
-        onBookScopingCall={handleBookScopingCall}
-        onOpenEngagement={() => setEngagementOpen(true)}
-        onOpenPricing={() => setPricingOpen(true)}
-      />
+      <HomeTrainingSection onRequestScopingCall={handleRequestScopingCall} />
+      <HomeHowItWorksSection />
+      <HomeWhyUsSection />
+      <HomeConsultingSection onBookScopingCall={handleRequestScopingCall} />
       <HomeContactSection
         formData={formData}
         isSubmitting={isSubmitting}
@@ -140,19 +124,6 @@ function Home() {
         onSubmit={handleSubmit}
       />
       <Footer />
-
-      <EngagementModal
-        isOpen={engagementOpen}
-        onClose={() => setEngagementOpen(false)}
-        onExplorePricing={handleExplorePricing}
-        onScheduleDiscovery={handleScheduleDiscovery}
-      />
-      <PricingModal
-        isOpen={pricingOpen}
-        onClose={() => setPricingOpen(false)}
-        onPrefillMessage={prefillMessage}
-        onScrollToContact={scrollToContact}
-      />
     </div>
   );
 }

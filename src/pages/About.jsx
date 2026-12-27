@@ -1,60 +1,59 @@
-import Navigation from '../components/Navigation';
-import styles from '../App.module.css';
 import { useSEO } from '../utils/useSEO';
+import Navigation from '../components/Navigation';
+import Footer from '../components/Footer';
+import BookingButton from '../components/BookingButton';
+import styles from '../App.module.css';
+import pageStyles from './About.module.css';
 
-const About = () => {
+const photoModules = import.meta.glob('../assets/jay-scott.{jpg,jpeg,png,webp}', {
+  eager: true,
+  import: 'default',
+  query: '?url',
+});
+const aboutPhoto = Object.values(photoModules)[0];
+
+function About() {
   useSEO({
     title: 'About',
-    description: 'Learn about Tinted Technologies and our founder. We help individuals build real cloud and AI skills through practitioner-led training.',
-    path: '/about'
+    description: 'Learn how Tinted Technologies helps teams build lasting Azure and AI skills with clear, practical training shaped around their real work.',
+    path: '/about',
   });
 
   return (
     <div className={styles.appContainer}>
       <Navigation />
-      
-      {/* Single Page About Content */}
-      <section style={{
-        minHeight: 'calc(100dvh - 80px)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '6rem var(--space-section-x) 2rem'
-      }}>
-        <div style={{
-          width: '100%',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          gap: '2rem'
-        }}>
-          {/* Our Story Title */}
-          <h1 style={{ 
-            fontSize: 'var(--font-title)', 
-            fontWeight: '800', 
-            margin: 0,
-            color: 'var(--color-text)',
-            letterSpacing: '-0.02em'
-          }}>
-            Our <span style={{ color: 'var(--color-accent)' }}>Story</span>
-          </h1>
-          
-          {/* Our Story Statement */}
-          <p style={{ 
-            fontSize: 'var(--font-subtitle)', 
-            margin: 0,
-            color: 'var(--color-text-secondary)',
-            lineHeight: 'var(--line-height-relaxed)',
-            textAlign: 'center',
-            maxWidth: '800px',
-            fontWeight: '400'
-          }}>
-            Building technology that's <span style={{ color: 'var(--color-accent)' }}>inclusive</span> and <span style={{ color: '#FFD700' }}>accessible</span>, empowering everyone to learn, create, and shape the future.
-          </p>
-        </div>
-      </section>
+      <main className={pageStyles.aboutPageMain}>
+        <article className={`${pageStyles.aboutPageContent} siteContainer`}>
+          <div className={`${pageStyles.aboutStory} ${aboutPhoto ? pageStyles.aboutStoryWithPhoto : ''}`}>
+            {aboutPhoto && <img className={pageStyles.aboutPhoto} src={aboutPhoto} alt="Jay Scott, founder of Tinted Technologies" />}
+            <div>
+              <h1 className={pageStyles.aboutHeading}>Technology through a different lens</h1>
+              <div className={pageStyles.aboutParagraphs}>
+                <p>I&apos;m Jay Scott, founder of Tinted Technologies. I spent more than eight years at Microsoft helping organizations solve problems and build on Azure.</p>
+                <p>In that work, I saw companies invest in powerful tools without giving their teams the time or training to use them well. Tinted Technologies was founded to close that gap.</p>
+                <p>We teach teams to understand the technology they rely on. Every workshop is built around the work your people actually do, so they can apply it right away and keep building after we leave.</p>
+              </div>
+            </div>
+          </div>
+
+          <section className={pageStyles.beliefsSection}>
+            <h2>What we believe</h2>
+            <ul>
+              <li><strong>Clarity comes first.</strong> Complex technology should be explained in plain language.</li>
+              <li><strong>Practice makes it stick.</strong> People learn by doing the work, not watching it.</li>
+              <li><strong>Skills should stay with your team.</strong> Good training makes you less dependent on us.</li>
+            </ul>
+          </section>
+
+          <section className={pageStyles.aboutCta}>
+            <h2>Let&apos;s plan your training</h2>
+            <BookingButton className={pageStyles.aboutBookingButton} fallbackTo="/#contact" />
+          </section>
+        </article>
+      </main>
+      <Footer />
     </div>
   );
-};
+}
 
 export default About;
