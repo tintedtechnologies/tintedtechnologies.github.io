@@ -3,11 +3,11 @@ import { PROPOSAL_LIMITS } from '../../utils/contactValidation';
 
 function HomeContactSection({ formData, isSubmitting, submitStatus, onChange, onSubmit }) {
   return (
-    <section id="contact" className={`${ui.sectionBase} ${ui.contactSection} ${ui.onWhite}`}>
+    <section id="contact" className={`${ui.sectionBase} ${ui.contactSection} ${ui.onCream}`}>
       <div className={ui.contactInner}>
         <div className={ui.contactCopy}>
           <h2 className={`${ui.sectionTitle} ${ui.contactTitle}`}>
-            Let&apos;s plan your training.
+            Let&apos;s plan your training
           </h2>
           <p className={ui.contactIntro}>
             Tell us about your team, what you want them to learn and when. We&apos;ll reply by email.
@@ -82,8 +82,10 @@ function HomeContactSection({ formData, isSubmitting, submitStatus, onChange, on
             className={`${ui.gradientButton} ${ui.submitButton}`}
             disabled={isSubmitting}
           >
-            {isSubmitting ? 'Sending…' : 'Request a proposal'}
+            {isSubmitting ? 'Sending…' : 'Send my request'}
           </button>
+
+          <p className={ui.formNote}>No obligation. We&apos;ll reply by email.</p>
 
           <div
             className={`${ui.formStatus} ${submitStatus?.type === 'error' ? ui.formStatusError : ''}`}

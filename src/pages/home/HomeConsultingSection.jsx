@@ -9,7 +9,7 @@ function HomeConsultingSection({ onBookScopingCall }) {
         <p className={ui.consultingIntro}>
           We also support teams with Azure architecture, cost optimization and AI solution design. Every project is scoped and quoted after a free call.
         </p>
-        <BookingButton className={ui.consultingButton} onRequest={onBookScopingCall} />
+        <BookingButton className={ui.consultingButton} onRequest={onBookScopingCall} label="Talk to us" />
       </div>
     </section>
   );

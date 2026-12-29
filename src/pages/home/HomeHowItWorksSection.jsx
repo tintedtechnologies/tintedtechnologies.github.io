@@ -2,26 +2,26 @@ import ui from './HomeSections.module.css';
 
 const STEPS = [
   {
-    title: 'Scoping Call',
-    description: 'Clarify goals, audience, current capability, and business context.',
+    title: "Let's talk",
+    description: 'Tell us about your team, your tools and what you want to improve.',
   },
   {
-    title: 'Scoped Proposal',
-    description: 'Define objectives, delivery format (virtual or on-site), duration, learning materials and outcomes.',
+    title: 'Get a clear plan',
+    description: "You'll receive a written proposal with goals, format and fixed pricing.",
   },
   {
-    title: 'Structured Delivery',
-    description: 'Hands-on instruction, learning materials and practical exercises.',
+    title: 'Learn by doing',
+    description: 'Your team practices with guided, hands-on exercises.',
   },
   {
-    title: 'Post-Training Support',
-    description: 'A dedicated Q&A window, resource access and optional follow-up sessions to reinforce learning and clarify implementation questions.',
+    title: 'Keep going',
+    description: 'We answer follow-up questions and share materials your team can keep.',
   },
 ];
 
 function HomeHowItWorksSection() {
   return (
-    <section id="how-it-works" className={`${ui.sectionBase} ${ui.onBlue}`}>
+    <section id="how-it-works" className={`${ui.sectionBase} ${ui.onBlue} ${ui.howItWorksSection}`}>
       <div className={ui.howItWorksInner}>
         <h2 className={`${ui.sectionTitle} ${ui.howItWorksTitle}`}>How It Works</h2>
         <ol className={ui.stepsTimeline}>

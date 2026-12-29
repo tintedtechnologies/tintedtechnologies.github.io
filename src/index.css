@@ -75,6 +75,14 @@ a:hover {
   text-underline-offset: 0.2em;
 }
 
+a.buttonLink,
+a.buttonLink:hover,
+a.buttonLink:focus,
+a.buttonLink:visited,
+a.buttonLink:active {
+  text-decoration: none;
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
 }

@@ -24,8 +24,8 @@ const EMPTY_PROPOSAL_FORM = {
 
 function Home() {
   useSEO({
-    title: 'Enterprise Azure and AI Training',
-    description: 'We help organizations build lasting Azure and AI skills. Every engagement is planned around your team\'s tools, skill level and business goals.',
+    title: 'Azure and AI Training for Organizations',
+    description: 'We teach teams to use Copilot, build AI agents and run apps on Azure through hands-on workshops planned around their work.',
     path: '/'
   });
   const [formData, setFormData] = useState(EMPTY_PROPOSAL_FORM);

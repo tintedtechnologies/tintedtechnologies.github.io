@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 const SITE_NAME = 'Tinted Technologies';
 const DEFAULT_TITLE = 'Enterprise Azure and AI Training | Tinted Technologies';
 const DEFAULT_DESCRIPTION = 'We help organizations build lasting Azure and AI skills. Every engagement is planned around your team\'s tools, skill level and business goals.';
-const DEFAULT_IMAGE = 'https://tintedtechnologies.com/logo.png';
+const DEFAULT_IMAGE = 'https://tintedtechnologies.com/og-image.png';
 const BASE_URL = 'https://tintedtechnologies.com';
 
 function setMetaTag(property, content, isName = false) {
@@ -44,6 +44,7 @@ export function useSEO({
   path = '/',
   image = DEFAULT_IMAGE,
   type = 'website',
+  robots = 'index, follow',
   publishedDate,
   author,
 } = {}) {
@@ -54,6 +55,7 @@ export function useSEO({
 
     // Standard meta
     setMetaTag('description', description, true);
+    setMetaTag('robots', robots, true);
 
     // Canonical
     const canonicalUrl = `${BASE_URL}${path}`;
@@ -71,6 +73,7 @@ export function useSEO({
     setMetaTag('twitter:title', fullTitle, true);
     setMetaTag('twitter:description', description, true);
     setMetaTag('twitter:image', image, true);
+    setMetaTag('twitter:card', 'summary_large_image', true);
 
     // Article-specific
     if (type === 'article' && publishedDate) {
@@ -84,6 +87,7 @@ export function useSEO({
     return () => {
       document.title = DEFAULT_TITLE;
       setMetaTag('description', DEFAULT_DESCRIPTION, true);
+      setMetaTag('robots', 'index, follow', true);
       setCanonical(BASE_URL + '/');
       setMetaTag('og:title', DEFAULT_TITLE);
       setMetaTag('og:description', DEFAULT_DESCRIPTION);
@@ -93,6 +97,7 @@ export function useSEO({
       setMetaTag('twitter:title', DEFAULT_TITLE, true);
       setMetaTag('twitter:description', DEFAULT_DESCRIPTION, true);
       setMetaTag('twitter:image', DEFAULT_IMAGE, true);
+      setMetaTag('twitter:card', 'summary_large_image', true);
     };
-  }, [title, description, path, image, type, publishedDate, author]);
+  }, [title, description, path, image, type, robots, publishedDate, author]);
 }

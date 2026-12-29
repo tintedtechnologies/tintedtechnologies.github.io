@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { marked } from 'marked';
 import Navigation from '../components/Navigation';
 import Footer from '../components/Footer';
+import NotFound from './NotFound';
 import styles from '../App.module.css';
 import { getBlogPosts, getBlogPostContent } from '../utils/blogUtils';
 import { useSEO } from '../utils/useSEO';
@@ -15,10 +16,11 @@ function BlogPost() {
   const [error, setError] = useState(false);
 
   useSEO({
-    title: post?.title || 'Blog Post',
-    description: post?.description || 'Read this article on the Tinted Technologies blog.',
+    title: error ? 'Page not found' : post?.title || 'Blog Post',
+    description: error ? 'The requested page could not be found.' : post?.description || 'Read this article on the Tinted Technologies blog.',
     path: `/blog/${slug}`,
-    type: 'article',
+    type: error ? 'website' : 'article',
+    robots: error ? 'noindex, nofollow' : 'index, follow',
     publishedDate: post?.date,
     author: post?.author
   });
@@ -64,17 +66,7 @@ function BlogPost() {
   }
 
   if (error || !post) {
-    return (
-      <div className={styles.appContainer}>
-        <Navigation />
-        <div className={styles.blogPostContainer}>
-          <div className={styles.blogPostContent}>
-            <h1>Post not found</h1>
-            <Link to="/blog" className={styles.backToBlog}>← Back to Blog</Link>
-          </div>
-        </div>
-      </div>
-    );
+    return <NotFound />;
   }
 
   const htmlContent = marked(markdownContent);
