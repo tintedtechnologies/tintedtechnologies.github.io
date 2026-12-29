@@ -53,7 +53,7 @@ function setPageMetadata(template, { title, description, path: pagePath, type = 
   const canonicalTag = /<link rel="canonical" href="[^"]*"\s*\/?>/
   html = canonicalUrl
     ? html.replace(canonicalTag, `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`)
-    : html.replace(canonicalTag, '')
+    : html.replace(/^[\t ]*<link rel="canonical" href="[^"]*"\s*\/?>[\t ]*\r?\n/m, '')
 
   return html
 }
