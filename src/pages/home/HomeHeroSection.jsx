@@ -4,7 +4,7 @@ import LineIcon from '../../components/LineIcon';
 
 const benefits = [
   { icon: 'practice', text: 'Hands-on exercises' },
-  { icon: 'tools', text: 'Training planned around your tools' },
+  { icon: 'tools', text: 'Tailored to your tools' },
   { icon: 'materials', text: 'Take-home materials' },
   { icon: 'support', text: 'Follow-up support' },
 ];
